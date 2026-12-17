@@ -21,13 +21,13 @@ unsafe static class SDLHelper
     {
         foreach (Ball ball in balls)
         {
-            sdl.SetRenderDrawColor(renderer, ball.ballCol.R, ball.ballCol.G, ball.ballCol.B, ball.ballCol.A);
 
             for (int y = -ball.radius; y <= ball.radius; y++)
             {
                 int x = (int)Math.Sqrt(ball.radius * ball.radius - y * y);
 
-                sdl.RenderDrawLine(renderer, ball.x - x, ball.y + y, ball.x + x, ball.y + y);
+                sdl.SetRenderDrawColor(renderer, ball.ballCol.R, ball.ballCol.G, ball.ballCol.B, ball.ballCol.A);
+                sdl.RenderDrawLine(renderer, (int)ball.x - x, (int)ball.y + y, (int)ball.x + x, (int)ball.y + y);
             }
         }
     }
